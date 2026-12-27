@@ -16,7 +16,7 @@ export default function TestingAndDebugging() {
         <FeatureCard
           title="React Testing Library"
           description="Testing utilities that encourage good testing practices"
-          level="Intermediate"
+          level="intermediate"
         >
           <Tabs defaultValue="overview">
             <TabsList className="grid w-full grid-cols-2">
@@ -40,7 +40,7 @@ export default function TestingAndDebugging() {
               </div>
             </TabsContent>
             <TabsContent value="code">
-              <Code language="tsx">{`
+              <Code data-language="tsx">{`
 // Button.test.tsx
 import { render, screen, fireEvent } from '@testing-library/react';
 import Button from './Button';
@@ -66,7 +66,7 @@ test('renders with correct text', () => {
         <FeatureCard
           title="Jest"
           description="JavaScript testing framework with a focus on simplicity"
-          level="Intermediate"
+          level="intermediate"
         >
           <Tabs defaultValue="overview">
             <TabsList className="grid w-full grid-cols-2">
@@ -90,7 +90,7 @@ test('renders with correct text', () => {
               </div>
             </TabsContent>
             <TabsContent value="code">
-              <Code language="tsx">{`
+              <Code data-language="tsx">{`
 // sum.js
 export function sum(a, b) {
   return a + b;
@@ -120,7 +120,7 @@ describe('sum function', () => {
         <FeatureCard
           title="React DevTools"
           description="Browser extension for inspecting and debugging React components"
-          level="Beginner"
+          level="beginner"
         >
           <Tabs defaultValue="overview">
             <TabsList className="grid w-full grid-cols-2">
@@ -144,7 +144,7 @@ describe('sum function', () => {
               </div>
             </TabsContent>
             <TabsContent value="code">
-              <Code language="markdown">{`
+              <Code data-language="markdown">{`
 # Using React DevTools
 
 1. Install the extension for Chrome or Firefox
@@ -167,7 +167,7 @@ describe('sum function', () => {
         <FeatureCard
           title="Error Boundaries"
           description="React components that catch JavaScript errors in child components"
-          level="Intermediate"
+          level="intermediate"
         >
           <Tabs defaultValue="overview">
             <TabsList className="grid w-full grid-cols-2">
@@ -190,7 +190,7 @@ describe('sum function', () => {
               </div>
             </TabsContent>
             <TabsContent value="code">
-              <Code language="tsx">{`
+              <Code data-language="tsx">{`
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -226,7 +226,7 @@ class ErrorBoundary extends React.Component {
           </Tabs>
         </FeatureCard>
 
-        <FeatureCard title="Cypress" description="End-to-end testing framework for web applications" level="Advanced">
+        <FeatureCard title="Cypress" description="End-to-end testing framework for web applications" level="advanced">
           <Tabs defaultValue="overview">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -248,7 +248,7 @@ class ErrorBoundary extends React.Component {
               </div>
             </TabsContent>
             <TabsContent value="code">
-              <Code language="javascript">{`
+              <Code data-language="javascript">{`
 // cypress/integration/login.spec.js
 describe('Login Form', () => {
   beforeEach(() => {
