@@ -93,34 +93,37 @@ const ComplexForm = forwardRef<FormHandleRef, { onMessage: (msg: string) => void
   const [errors, setErrors] = useState<Record<string, string>>({})
   const nameInputRef = useRef<HTMLInputElement>(null)
 
+  const validate = () => {
+    const newErrors: Record<string, string> = {}
+
+    if (!formData.name) {
+      newErrors.name = "Name is required"
+    }
+
+    if (!formData.email) {
+      newErrors.email = "Email is required"
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = "Email is invalid"
+    }
+
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
+
+  const submit = () => {
+    if (validate()) {
+      onMessage(`Form submitted with: ${JSON.stringify(formData)}`)
+    }
+  }
+
   // Expose methods to the parent component
   useImperativeHandle(ref, () => ({
     reset: () => {
       setFormData({ name: "", email: "" })
       setErrors({})
     },
-    validate: () => {
-      const newErrors: Record<string, string> = {}
-
-      if (!formData.name) {
-        newErrors.name = "Name is required"
-      }
-
-      if (!formData.email) {
-        newErrors.email = "Email is required"
-      } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-        newErrors.email = "Email is invalid"
-      }
-
-      setErrors(newErrors)
-      return Object.keys(newErrors).length === 0
-    },
-    submit: () => {
-      const isValid = ref?.current?.validate()
-      if (isValid) {
-        onMessage(`Form submitted with: ${JSON.stringify(formData)}`)
-      }
-    },
+    validate,
+    submit,
     focus: () => {
       nameInputRef.current?.focus()
     },
@@ -179,7 +182,7 @@ const ComplexForm = forwardRef<FormHandleRef, { onMessage: (msg: string) => void
         </form>
       </CardContent>
       <CardFooter>
-        <Button size="sm" onClick={() => ref?.current?.submit()}>
+        <Button size="sm" onClick={submit}>
           Submit
         </Button>
       </CardFooter>

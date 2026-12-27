@@ -872,7 +872,7 @@ function useDebounce<T>(value: T, delay: number): T {
 
 // Custom hook: useInterval
 function useInterval(callback: () => void, delay: number | null) {
-  const savedCallback = useRef<() => void>()
+  const savedCallback = useRef(callback)
 
   // Remember the latest callback
   useEffect(() => {
